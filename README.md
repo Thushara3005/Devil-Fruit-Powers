@@ -95,7 +95,10 @@ Devil-Fruit-Powers/
 
 ## 🌐 Live Demo
 
-Coming soon!
+🚀 **Try the project here:**
+
+[🍈 Gum Gum Cam — Live Demo](https://thushara3005.github.io/Devil-Fruit-Powers/)
+
 
 ## 📚 Credits & Attribution
 
