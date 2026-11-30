@@ -1,41 +1,116 @@
-# Gum Gum Cam
+# 🍈 Gum Gum Cam — Devil Fruit Powers
 
-Stretch your face and body like Luffy, live on your webcam.
+Experience the world of One Piece through your webcam!
 
-## How to use it
+Gum Gum Cam is an interactive browser-based experiment that lets you stretch your face, arms, and fingers like a Devil Fruit user using real-time computer vision.
 
-- **Pinch** your cheek, the corner of your mouth, your arm or your neck with your thumb and index finger and pull your hand away.
-- Or **click and drag** any part of yourself with the mouse (or your finger on a phone).
-- **Hold an arm out straight** for about a second. A yellow ring fills up around your hand, then your hand shoots outward and your arm stretches. Drop your arm to snap it back.
-- **Pinch one of your fingertips with your other hand** and pull. Just that finger stretches out like rubber.
-- Let go and it slides smoothly back to normal.
-- Press **H** (or the **Tracking** button) to show what the camera is tracking. Each press moves on to the next: hands (purple lines and dots over each hand), face (gold outline of your face, eyes, brows and lips), both, then off again.
+## ✨ Features
 
-Only you stretch. You can't grab the background.
+- **Face Stretching:** Pinch and pull parts of your face to create a rubber-like effect.
+- **Arm Stretching:** Extend your arm using hand gestures.
+- **Finger Stretching:** Stretch individual fingers using pinch gestures.
+- **Real-Time Tracking:** Track facial landmarks, hands, and body pose.
+- **Interactive Controls:** Switch between Face, Arm, and Fingers modes.
+- **Visual Effects:** Animated Devil Fruits and interactive graphics.
+- **Browser-Based:** No installation required.
 
-## How it works
+## 🛠️ Tech Stack
 
-- **MediaPipe Face Landmarker** finds 478 points on your face every frame. Its outline decides what you can grab, and every grab sticks to the nearest point so it moves with your head.
-- **MediaPipe Pose Landmarker** tracks your shoulders, arms and torso. A grab on your body sticks to the closest bone, so it follows your arm when you move. The arm doing the pinching is skipped, otherwise it would just grab itself.
-- **MediaPipe Image Segmenter** works out which pixels are you and which are background, so you can't grab the wall.
-- **MediaPipe Hand Landmarker** tracks both hands. A pinch is when your thumb and index fingertips get close compared with the size of your hand.
-- The webcam image is drawn in **WebGL** on an 80x60 grid. Pulling moves the grid points with a Gaussian falloff around the grab point, and each point eases toward where it should be, so it slides smoothly back to normal when you let go. The pull radius is small, so the skin stretches into a thin band like the live-action cheek pull, and the more stretched skin is drawn on top.
-- An arm stretch is drawn as its own layer on top, with every pixel the segmenter says is background cut out, so your arm stretches but the background behind it stays still. Underneath it, your real forearm and hand get filled in with the background around them (a GPU version of OpenCV's inpaint), so you don't see your real hand behind the stretched one.
-- **Background memory:** every few frames, the pixels the segmenter says are background are saved, like a background-removal app does. When your arm or finger stretches, your real arm or finger is covered with that saved picture of what's behind it, so it just disappears. Any spot the camera has never seen without you in front of it gets the inpaint fill instead, so move around a little first.
-- A finger stretch works like the arm: its own layer, cut down to just that finger, stretching from the knuckle out to wherever you pull the tip.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and animations |
+| JavaScript | Application logic |
+| WebGL | Real-time graphics rendering |
+| MediaPipe | Face, hand, pose and segmentation tracking |
+| Canvas API | Rendering and visual effects |
 
-## Credits
+## 🚀 Getting Started
 
-The two-hand finger stretch idea (pinch a fingertip with your other hand and pull it like rubber) comes from [gazellecheetah/gum-gum-hand-stretch](https://github.com/gazellecheetah/gum-gum-hand-stretch), as does the H key for showing hand tracking. The code here is written separately in JavaScript/WebGL.
-
-## Running it
-
-The camera only works on `localhost` or https, so serve the folder rather than opening the file directly:
+### 1. Clone the repository
 
 ```bash
-cd "One Piece Project"
-python3 -m http.server 8000
-# open http://localhost:8000
+git clone https://github.com/Thushara3005/Devil-Fruit-Powers.git
 ```
 
-No install needed. MediaPipe loads from a CDN.
+### 2. Open the project folder
+
+```bash
+cd Devil-Fruit-Powers
+```
+
+### 3. Start a local server
+
+Using Python:
+
+```bash
+python -m http.server 8000
+```
+
+### 4. Open in your browser
+
+Visit:
+
+```text
+http://localhost:8000
+```
+
+Allow camera access when prompted.
+
+**Note:** Webcam access requires HTTPS or localhost. MediaPipe dependencies are loaded through external CDNs, so an internet connection is required.
+
+## 🎮 How to Play
+
+1. Open the application.
+2. Allow access to your webcam.
+3. Select Face, Arm, or Fingers mode.
+4. Use pinch gestures to grab and stretch.
+5. Experiment with different movements.
+6. Use the Tracking button to inspect tracking landmarks.
+
+## 📁 Project Structure
+
+```text
+Devil-Fruit-Powers/
+│
+├── images/
+│   ├── chest.png
+│   ├── fruit.png
+│   ├── gold-chest.png
+│   ├── hat.png
+│   └── sparkle.png
+│
+├── models/
+│   ├── face.task
+│   ├── hand.task
+│   └── pose.task
+│
+├── index.html
+├── instructions.html
+├── main.js
+├── fruits.js
+├── style.css
+└── README.md
+```
+
+## 🌐 Live Demo
+
+Coming soon!
+
+## 📚 Credits & Attribution
+
+This repository is based on the original project by [gurjevanbhatti](https://github.com/gurjevanbhatti/Devil-Fruit-Powers---One-Piece).
+
+The two-hand finger-stretch concept and tracking shortcut also acknowledge [gazellecheetah/gum-gum-hand-stretch](https://github.com/gazellecheetah/gum-gum-hand-stretch), as credited in the original project.
+
+Please refer to the original repository and its applicable license for attribution and usage terms.
+
+## 👨‍💻 Maintainer
+
+**Thushara**
+
+GitHub: [@Thushara3005](https://github.com/Thushara3005)
+
+---
+
+Built as an interactive browser-based computer vision experiment inspired by One Piece.
