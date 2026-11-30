@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gum Gum Cam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="hud"></canvas>
+  </div>
+
+  <!-- pick one stretch at a time, top right -->
+  <div id="controls">
+    <div class="modes" role="radiogroup" aria-label="What stretches">
+      <button data-mode="face" class="on" role="radio" aria-checked="true">Face</button>
+      <button data-mode="arm" role="radio" aria-checked="false">Arm</button>
+      <button data-mode="finger" role="radio" aria-checked="false">Fingers</button>
+    </div>
+    <button id="tracking" aria-pressed="false">Tracking</button>
+  </div>
+
+  <div id="start">
+    <!-- devil fruits raining down behind everything -->
+    <canvas id="fruits"></canvas>
+    <div class="showcase">
+      <h1 class="sign">
+        <!-- title sign in the style of the One Piece logo: chunky gold letters on an arch,
+             dark outline, red ribbon and rope -->
+        <svg viewBox="0 0 600 240" role="img" aria-label="Gum Gum Cam">
+          <defs>
+            <!-- one gradient over the whole sign, not one per letter -->
+            <linearGradient id="sign-gold" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="160">
+              <stop offset="0" stop-color="#ffe14d" />
+              <stop offset="0.45" stop-color="#ffc21a" />
+              <stop offset="1" stop-color="#e8590c" />
+            </linearGradient>
+            <path id="sign-arch" d="M50 160 Q300 40 550 160" />
+            <text id="sign-words" text-anchor="middle" textLength="440" lengthAdjust="spacingAndGlyphs">
+              <textPath href="#sign-arch" startOffset="50%">GUM GUM</textPath>
+            </text>
+          </defs>
+
+          <!-- rope swinging along behind the ribbon -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M24 168 Q160 214 300 186 Q440 214 576 168" stroke="#3a2214" stroke-width="12" />
+            <path d="M24 168 Q160 214 300 186 Q440 214 576 168" stroke="#c8924f" stroke-width="7" />
+            <path d="M24 168 Q160 214 300 186 Q440 214 576 168" stroke="#7a4a22" stroke-width="7" stroke-dasharray="3 6" />
+          </g>
+
+          <!-- the letters: dark outline, white gap, gold fill. written once and reused for
+               each layer, so the three layers always line up exactly -->
+          <g font-family="Bangers, system-ui, sans-serif" font-size="124" stroke-linejoin="round">
+            <use href="#sign-words" fill="#2b1408" stroke="#2b1408" stroke-width="22" />
+            <use href="#sign-words" fill="#fff" stroke="#fff" stroke-width="9" />
+            <use href="#sign-words" fill="url(#sign-gold)" stroke="none" />
+          </g>
+
+          <!-- red ribbon with the tails folded back -->
+          <g stroke="#2b1408" stroke-width="5" stroke-linejoin="round">
+            <path d="M178 182 L140 182 L156 202 L140 222 L200 222 Z" fill="#8f0b1f" />
+            <path d="M422 182 L460 182 L444 202 L460 222 L400 222 Z" fill="#8f0b1f" />
+            <path d="M196 168 Q300 156 404 168 L404 214 Q300 202 196 214 Z" fill="#d7192f" />
+          </g>
+          <g font-family="Bangers, system-ui, sans-serif" font-size="46" text-anchor="middle" stroke-linejoin="round">
+            <text x="300" y="206" fill="#2b1408" stroke="#2b1408" stroke-width="8" letter-spacing="10">CAM</text>
+            <text x="300" y="206" fill="#fff" letter-spacing="10">CAM</text>
+          </g>
+        </svg>
+      </h1>
+
+      <!-- the fruit in its treasure chest, on a table. pixel art, one unit = one pixel -->
+      <svg class="chest" viewBox="-10 -44 116 116" shape-rendering="crispEdges" aria-hidden="true">
+        <!-- table -->
+        <rect x="-10" y="60" width="116" height="12" fill="#8b5a2b" />
+        <rect x="-10" y="60" width="116" height="2" fill="#b07a3e" />
+        <rect x="-10" y="66" width="116" height="1" fill="#6b4226" />
+
+        <!-- my treasure chest with its red cushion and a black outline, twice size -->
+        <image href="images/chest.png" x="0" y="-34" width="96" height="94" style="image-rendering: pixelated" />
+
+        <!-- the fruit sitting on the cushion -->
+        <g class="fruit">
+          <image href="images/fruit.png" x="30" y="-24" width="36" height="38" style="image-rendering: pixelated" />
+        </g>
+
+        <!-- my sparkles -->
+        <g class="sparkles">
+          <image class="spark" href="images/sparkle.png" x="-6" y="-42" width="13" height="16" style="image-rendering: pixelated" />
+          <image class="spark" href="images/sparkle.png" x="88" y="-36" width="13" height="16" style="image-rendering: pixelated" />
+          <image class="spark" href="images/sparkle.png" x="-9" y="20" width="13" height="16" style="image-rendering: pixelated" />
+          <image class="spark" href="images/sparkle.png" x="94" y="10" width="13" height="16" style="image-rendering: pixelated" />
+        </g>
+      </svg>
+
+      <p class="tagline">Turn on your camera to get devil fruit powers like Luffy!</p>
+      <button id="go">turn on camera</button>
+      <a class="secondary" href="instructions.html">how to play</a>
+      <small id="status"></small>
+    </div>
+  </div>
+
+  <video id="cam" playsinline muted></video>
+  <script type="module" src="main.js"></script>
+  <script type="module" src="fruits.js"></script>
+</body>
+</html>

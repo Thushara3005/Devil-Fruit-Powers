@@ -1,0 +1,268 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #111;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#stage canvas {
+  grid-area: 1 / 1;
+  touch-action: none;
+}
+
+#hud { pointer-events: none; }
+
+/* face / arm / fingers picker and the tracking switch, top right */
+#controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#controls button {
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border: 3px solid #3a2214;
+  border-radius: 999px;
+  background: #fff8e6;
+  color: #3a2214;
+  box-shadow: 0 4px 0 #3a2214;
+  cursor: pointer;
+}
+
+#controls .modes { display: flex; gap: 6px; }
+
+#controls button.on { background: #e63946; color: #fff; }
+#controls #tracking.on { background: #7b2cbf; color: #fff; }
+#controls button:active { transform: translateY(3px); box-shadow: 0 1px 0 #3a2214; }
+
+#cam { display: none; }
+
+/* plain tan background, so the sign and the chest stand out */
+#start {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto; /* the card can be taller than a phone screen */
+  text-align: center;
+  background: #f3e3c3;
+}
+
+/* the devil fruit rain, behind the sign and chest */
+#fruits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#start .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 560px);
+  padding: 28px 32px;
+  background: #f6e7c8;
+  color: #3a2214;
+  border: 4px solid #3a2214;
+  border-radius: 18px;
+  box-shadow: 0 8px 0 #3a2214, 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+#start h1 {
+  margin: 0;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 10vw, 84px);
+  line-height: 1;
+  letter-spacing: 3px;
+  color: #ffd23f;
+  -webkit-text-stroke: 3px #3a2214;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #e63946;
+}
+
+/* the title sign. it stretches like rubber when you point at it */
+#start h1.sign {
+  width: min(100%, 500px);
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
+#start h1.sign svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 15% 60%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #start h1.sign:hover svg { animation: boing 0.6s ease-out; }
+}
+
+@keyframes boing {
+  0% { transform: scaleX(1); }
+  25% { transform: scaleX(1.18) scaleY(0.9); }
+  45% { transform: scaleX(0.94) scaleY(1.04); }
+  65% { transform: scaleX(1.04) scaleY(0.98); }
+  100% { transform: scaleX(1); }
+}
+
+#start p { margin: 0; font-weight: 600; }
+
+/* numbered how-to steps, each with a round red number badge */
+#start .how {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#start .how li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+#start .how li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #3a2214;
+  border-radius: 50%;
+  background: #e63946;
+  color: #fff;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#start button,
+#start .button {
+  font: inherit;
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  padding: 10px 28px;
+  border: 3px solid #3a2214;
+  border-radius: 999px;
+  background: #e63946;
+  color: #fff;
+  box-shadow: 0 5px 0 #3a2214;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#start .button { text-decoration: none; }
+
+#start button:hover,
+#start .button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #3a2214; }
+#start button:active,
+#start .button:active { transform: translateY(4px); box-shadow: 0 1px 0 #3a2214; }
+
+/* the quieter "how to play" link under the main button */
+#start .secondary {
+  font-family: 'Bangers', system-ui, sans-serif;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  padding: 6px 20px;
+  border: 3px solid #3a2214;
+  border-radius: 999px;
+  background: #fff8e6;
+  color: #3a2214;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #3a2214;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#start .secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #3a2214; }
+#start .secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #3a2214; }
+
+#start small { opacity: 0.75; min-height: 1em; }
+
+/* ---------- the start screen: the sign, then the fruit in its chest ---------- */
+
+#start .showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+}
+
+#start .chest {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+}
+
+/* the cream pill behind the hint, so it's readable over the town */
+#start .tagline {
+  padding: 6px 14px;
+  background: #f6e7c8;
+  color: #3a2214;
+  border: 3px solid #3a2214;
+  border-radius: 999px;
+}
+
+#start .showcase small { color: #3a2214; }
+
+.chest .fruit,
+.chest .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the fruit floats on its cushion and the sparkles twinkle */
+  .chest .fruit { animation: float 2.4s steps(4) infinite; }
+  .chest .spark { animation: twinkle 1.8s steps(2) infinite; }
+  .chest .spark:nth-child(2) { animation-delay: 0.6s; }
+  .chest .spark:nth-child(3) { animation-delay: 1.2s; }
+  .chest .spark:nth-child(4) { animation-delay: 0.3s; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.5); }
+}
